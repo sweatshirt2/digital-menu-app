@@ -1,6 +1,10 @@
 export type Item = {
   id: number
-  name: string
-  description: string
-  price: string
+  item_name: string
+  price: number
+  tax_percentage: number
+  discount: number
+  image_url?: string
+  category_id: number
+  total_price?: number
 }
