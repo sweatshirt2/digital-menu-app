@@ -38,6 +38,12 @@ export const routes = [
     meta: { requiresAuth: true },
   },
   {
+    path: '/items',
+    name: 'all-items',
+    component: () => import('@/views/AllItemsView.vue'),
+    meta: { public: true },
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/NotFoundView.vue'),
