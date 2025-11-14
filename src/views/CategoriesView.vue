@@ -1,42 +1,22 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import CategoryModal from '@/components/CategoryModal.vue'
-import CategoryItemComponent from '@/components/CategoryItemComponent.vue'
-import type { Category, NewCategory } from '@/types/category.type'
+import CategoryItemComponent from '@/components/CategoryCard.vue'
+import IconSpin from '@/components/icons/IconSpin.vue'
+import { useCategoryStore } from '@/stores/categories'
+import { storeToRefs } from 'pinia'
 
-const categories = ref<Category[]>([
-  {
-    id: 1,
-    name: 'Beverages',
-    description: 'Drinks and refreshments',
-    image_url: 'https://via.placeholder.com/150',
-  },
-  {
-    id: 2,
-    name: 'Desserts',
-    description: 'Sweet treats',
-    image_url: 'https://via.placeholder.com/150',
-  },
-  {
-    id: 3,
-    name: 'Main Dishes',
-    description: 'Hearty mains',
-    image_url: 'https://via.placeholder.com/150',
-  },
-])
 const showModal = ref(false)
+
+const categoryStore = useCategoryStore()
+const { data, loading, error } = storeToRefs(categoryStore)
 
 function openModal() {
   showModal.value = true
 }
 
-function onCreated(payload: NewCategory) {
-  categories.value.push({
-    id: Date.now(),
-    name: payload.name,
-    description: payload.description,
-    image_url: payload.image_url,
-  })
+function onCreated() {
+  categoryStore.refetch()
 }
 </script>
 
@@ -56,9 +36,13 @@ function onCreated(payload: NewCategory) {
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div v-if="loading || error" class="grid w-full my-40 place-items-center">
+        <IconSpin v-if="loading" class="animate-spin" />
+        <div v-if="error" class="flex w-full my-10 mx-auto">Error getting categories...</div>
+      </div>
+      <div v-if="data" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <CategoryItemComponent
-          v-for="category in categories"
+          v-for="category in data.data"
           :key="category.id"
           :category="category"
         />

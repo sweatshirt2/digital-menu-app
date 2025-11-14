@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { defineProps, defineEmits } from 'vue'
 import { categorySchema } from '@/schemas/category'
 import { useCustomForm } from '@/composables/useCustomForm'
 import { useCustomPost } from '@/composables/useCustomPost'
